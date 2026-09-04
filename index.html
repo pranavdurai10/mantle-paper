@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title"
+    content="MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle - Pranav Durai, Gary Doran">
+  <meta name="description"
+    content="MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
+  <meta name="keywords"
+    content="MANTLE, planetary perception, adaptive in-situ perception, NASA JPL, DINOv2, planetary robotics, Mars rover, boulder segmentation, landform classification, HiRISE, MSL, deep learning, computer vision, modular uplink, autonomous exploration">
+  <meta name="author" content="Pranav Durai, Gary Doran">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  <link rel="canonical" href="https://pranavdurai10.github.io/mantle-paper/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MANTLE Planetary Perception">
+  <meta property="og:title"
+    content="MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle">
+  <meta property="og:description"
+    content="MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
+  <meta property="og:url" content="https://pranavdurai10.github.io/mantle-paper/">
+  <meta property="og:image" content="static/images/MANTLE_Architecture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MANTLE: Adaptive In-Situ Planetary Perception">
+  <meta property="article:published_time" content="2026-08-01T00:00:00.000Z">
+  <meta property="article:author" content="Pranav Durai">
+  <meta property="article:section" content="Planetary Science & Robotics">
+  <meta property="article:tag" content="Planetary Robotics">
+  <meta property="article:tag" content="Computer Vision">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title"
+    content="MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle">
+  <meta name="twitter:description"
+    content="MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
+  <meta name="twitter:image" content="static/images/MANTLE_Architecture.png">
+  <meta name="twitter:image:alt" content="MANTLE: Adaptive In-Situ Planetary Perception">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title"
+    content="MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle">
+  <meta name="citation_author" content="Durai, Pranav">
+  <meta name="citation_author" content="Doran, Gary">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2608.28724">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.28724">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="static/images/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="static/images/apple-touch-icon.png">
+  <link rel="manifest" href="static/images/site.webmanifest">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle",
+    "description": "Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain. MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle.",
+    "abstract": "Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain to ensure safe navigation, enable targeted science, and improve operational efficiency, as demonstrated across past Mars missions from Viking through Perseverance. Among the key perception capabilities, landform classification provides contextual information for landing site selection and scientific analysis, while boulder segmentation supports hazard assessment and path planning. This paper presents MANTLE, a multitask adaptive network for terrain and landform extraction. The model uses a shared DINOv2 backbone for high-level feature extraction with task-specific heads: a classification head for large-scale landform classification, and a segmentation head for pixel-wise boulder localization, each trained on curated datasets built respectively from HiRISE orbital imagery and MSL surface-level imagery. The classification head achieved a test accuracy of 92.56% across seven Martian terrain classes, while the segmentation head achieved a validation IoU of 0.753 and showed strong cross-sol generalization on a held-out test set from previously unseen rover traverses. A key advantage of MANTLE is its modular, extensible design, formalized here as the Modular Uplink Principle: only a shared, frozen backbone needs to remain onboard, while subsequent perception capabilities are trained on Earth as lightweight task-specific heads and uplinked without retraining the full model. This work demonstrates two such high-impact capabilities, terrain classification and boulder segmentation, as an initial realization of a framework built to support many more over a mission's lifetime. With this foundation, future explorers need not arrive on Mars fully formed, but can continue to learn, adapt, and grow more capable with every uplink.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Pranav Durai",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Stanford University School of Medicine"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Gary Doran",
+        "url": "https://scholar.google.com/citations?user=oed4XAEAAAAJ&hl=en",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Jet Propulsion Laboratory, California Institute of Technology"
+        }
+      }
+    ],
+    "datePublished": "2026-08-01",
+    "url": "https://pranavdurai10.github.io/mantle-paper/",
+    "keywords": ["MANTLE", "planetary perception", "adaptive in-situ perception", "NASA JPL", "planetary robotics", "DINOv2", "Mars rover", "Modular Uplink Principle"],
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">MANTLE: A Framework for Adaptive In-Situ Planetary Perception
+                Using a Modular Uplink Principle</h1>
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <a href="https://pranavdurai10.github.io" target="_blank">Pranav Durai</a><sup>1</sup>,
+                </span>
+                <span class="author-block">
+                  <a href="https://scholar.google.com/citations?user=oed4XAEAAAAJ&hl=en" target="_blank">Gary Doran</a><sup>2</sup>
+                </span>
+              </div>
+
+              <div class="is-size-6 publication-affiliations"
+                style="margin-top: 0.75rem; color: var(--text-secondary);">
+                <span class="affiliation-block"><sup>1</sup>Stanford Center for Innovation in In Vivo Imaging, Stanford
+                  University School of Medicine</span><br>
+                <span class="affiliation-block"><sup>2</sup>Jet Propulsion Laboratory, California Institute of
+                  Technology</span>
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <!-- Paper Link -->
+                  <span class="link-block">
+                    <a href="https://arxiv.org/abs/2608.28724" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Paper</span>
+                    </a>
+                  </span>
+
+                  <!-- Supplementary Link -->
+                  <span class="link-block">
+                    <a href="https://drive.google.com/file/d/199gsKqRXXNhZtpFnWxm_KZuOFEeya45u/view?usp=sharing" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Supplementary</span>
+                    </a>
+                  </span>
+
+                  <!-- Code Link -->
+                  <span class="link-block">
+                    <a href="https://github.com/pranavdurai10/mantle" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code</span>
+                    </a>
+                  </span>
+
+                  <!-- HiRISE Landform Dataset Link -->
+                  <span class="link-block">
+                    <a href="https://zenodo.org/records/21300384" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-database"></i>
+                      </span>
+                      <span>HiRISE Landform Dataset</span>
+                    </a>
+                  </span>
+
+                  <!-- MSL Boulder Dataset Link -->
+                  <span class="link-block">
+                    <a href="https://zenodo.org/records/21313774" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-database"></i>
+                      </span>
+                      <span>MSL Boulder Dataset</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Architecture Section -->
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <img src="static/images/MANTLE_Architecture.png" alt="MANTLE Architecture Diagram"
+            style="width: 100%; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg);">
+          <h2 class="subtitle has-text-justified"
+            style="margin-top: 1.25rem; font-size: 1rem; color: var(--text-secondary); line-height: 1.6;">
+            <strong>Proposed MANTLE architecture:</strong> A shared frozen DINOv2 ViT-S/14 backbone (snowflake) feeds
+            two independently trained task-specific heads (flames denote trainable modules). Orbital HiRISE tiles are
+            resized to 224 &times; 224 (16 &times; 16 patch tokens) for the terrain classification head, while
+            ground-level MSL images are resized to 784 &times; 784 (56 &times; 56 patch tokens) for the boulder
+            segmentation head. Each head is trained separately against the frozen backbone, so new heads can be added
+            without retraining or modifying the backbone.
+          </h2>
+        </div>
+      </div>
+    </section>
+    <!-- End Architecture Section -->
+
+    <!-- Paper abstract -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of
+                interpreting complex terrain to ensure safe navigation, enable targeted science, and improve operational
+                efficiency, as demonstrated across past Mars missions from Viking through Perseverance. Among the key
+                perception capabilities, landform classification provides contextual information for landing site
+                selection and scientific analysis, while boulder segmentation supports hazard assessment and path
+                planning.
+              </p>
+              <p>
+                This paper presents <strong>MANTLE</strong>, a multitask adaptive network for terrain and landform
+                extraction. The model uses a shared <strong>DINOv2</strong> backbone for high-level feature extraction
+                with task-specific heads: a classification head for large-scale landform classification, and a
+                segmentation head for pixel-wise boulder localization, each trained on curated datasets built
+                respectively from HiRISE orbital imagery and MSL surface-level imagery. The classification head achieved
+                a test accuracy of <strong>92.56%</strong> across seven Martian terrain classes, while the segmentation
+                head achieved a validation IoU of <strong>0.753</strong> and showed strong cross-sol generalization on a
+                held-out test set from previously unseen rover traverses.
+              </p>
+              <p>
+                A key advantage of MANTLE is its modular, extensible design, formalized here as the <strong>Modular
+                  Uplink Principle</strong>: only a shared, frozen backbone needs to remain onboard, while subsequent
+                perception capabilities are trained on Earth as lightweight task-specific heads and uplinked without
+                retraining the full model. This work demonstrates two such high-impact capabilities, terrain
+                classification and boulder segmentation, as an initial realization of a framework built to support many
+                more over a mission's lifetime. With this foundation, future explorers need not arrive on Mars fully
+                formed, but can continue to learn, adapt, and grow more capable with every uplink.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End paper abstract -->
+
+    <!-- Terrain Classification Capability -->
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-3 has-text-centered">Terrain Classification Capability</h2>
+          <p class="subtitle has-text-centered"
+            style="margin-top: 0.5rem; max-width: 800px; margin-left: auto; margin-right: auto; font-size: 1rem; color: var(--text-secondary);">
+            Evaluation of the MANTLE classification head across seven distinct Martian landform classes from HiRISE
+            orbital imagery (achieving 92.56% test accuracy).
+          </p>
+
+          <div class="terrain-grid">
+            <div class="terrain-card">
+              <img src="static/images/Bright_Dune_ESP_016631_2535_RED-0004.jpg" alt="Bright Dune" loading="lazy">
+              <div class="terrain-card-label">Bright Dune</div>
+            </div>
+            <div class="terrain-card">
+              <img src="static/images/Crater_ESP_011881_1585_RED-0287.jpg" alt="Crater" loading="lazy">
+              <div class="terrain-card-label">Crater</div>
+            </div>
+            <div class="terrain-card">
+              <img src="static/images/Dark_Dune_ESP_018321_2565_RED-0023.jpg" alt="Dark Dune" loading="lazy">
+              <div class="terrain-card-label">Dark Dune</div>
+            </div>
+            <div class="terrain-card">
+              <img src="static/images/Impact_Ejecta_ESP_017395_1700_RED-0049.jpg" alt="Impact Ejecta" loading="lazy">
+              <div class="terrain-card-label">Impact Ejecta</div>
+            </div>
+            <div class="terrain-card">
+              <img src="static/images/Slope_Streak_ESP_013141_2105_RED-0088.jpg" alt="Slope Streak" loading="lazy">
+              <div class="terrain-card-label">Slope Streak</div>
+            </div>
+            <div class="terrain-card">
+              <img src="static/images/Spider_ESP_013049_0950_RED-0015.jpg" alt="Spider" loading="lazy">
+              <div class="terrain-card-label">Spider</div>
+            </div>
+            <div class="terrain-card">
+              <img src="static/images/Swiss_Cheese_ESP_011951_0930_RED-0163.jpg" alt="Swiss Cheese" loading="lazy">
+              <div class="terrain-card-label">Swiss Cheese</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Terrain Classification Capability -->
+
+    <!-- Boulder Segmentation Capability -->
+    <section class="hero is-small is-light">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-3 has-text-centered">Boulder Segmentation Capability</h2>
+          <p class="subtitle has-text-centered"
+            style="margin-top: 0.5rem; max-width: 800px; margin-left: auto; margin-right: auto; font-size: 1rem; color: var(--text-secondary);">
+            Evaluation of the MANTLE boulder segmentation head on unseen MSL Martian surface test imagery (achieving
+            0.753 validation IoU and strong cross-sol generalization).
+          </p>
+
+          <div class="boulder-grid">
+            <div class="boulder-card">
+              <img src="static/images/Mantle_Test_Heatmap_09.png" alt="MANTLE Boulder Segmentation Heatmap Test 09"
+                loading="lazy">
+              <div class="boulder-card-label">High IoU example (IoU = 0.90)</div>
+            </div>
+            <div class="boulder-card">
+              <img src="static/images/Mantle_Test_Heatmap_08.png" alt="MANTLE Boulder Segmentation Heatmap Test 08"
+                loading="lazy">
+              <div class="boulder-card-label">High-mid IoU example (IoU = 0.80)</div>
+            </div>
+            <div class="boulder-card">
+              <img src="static/images/Mantle_Test_Heatmap_07.png" alt="MANTLE Boulder Segmentation Heatmap Test 07"
+                loading="lazy">
+              <div class="boulder-card-label">Mid-range IoU example (IoU = 0.70)</div>
+            </div>
+            <div class="boulder-card">
+              <img src="static/images/Mantle_Test_Heatmap_05.png" alt="MANTLE Boulder Segmentation Heatmap Test 05"
+                loading="lazy">
+              <div class="boulder-card-label">Low IoU example (IoU = 0.50), dominated by small rocks and pebbles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Boulder Segmentation Capability -->
+
+    <!-- Modular Uplink Principle -->
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">Modular Uplink Principle</h2>
+          <img src="static/images/Modular_Uplink_Principle_HiRES.jpg" alt="Modular Uplink Principle Diagram"
+            style="max-width: 80%; width: 80%; display: block; margin: 0 auto; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg);">
+          <h2 class="subtitle has-text-justified"
+            style="margin-top: 1.25rem; font-size: 1rem; color: var(--text-secondary); line-height: 1.6;">
+            <strong>The Modular Uplink Principle.</strong> New perception capabilities are added to a deployed rover in
+            three steps: <strong>(1)</strong> a task-specific head is trained and validated on Earth against a copy of
+            the frozen, flight-qualified backbone, yielding a lightweight (KB&ndash;MB scale) module;
+            <strong>(2)</strong> the trained head is uplinked via the Deep Space Network (DSN) and relayed to the
+            surface by a Mars relay orbiter; and <strong>(3)</strong> the head executes onboard as a plug-in to the
+            existing frozen backbone alongside previously deployed heads, enabling a new capability without retraining
+            or modifying the backbone or onboard flight software.
+          </h2>
+        </div>
+      </div>
+    </section>
+    <!-- End Modular Uplink Principle -->
+
+
+
+
+    <!--Citation -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title">Citation</h2>
+
+        <!-- Paper Citation -->
+        <div class="citation-item">
+          <div class="bibtex-header">
+            <h3 class="citation-title">
+              <i class="fas fa-file-alt"></i> Paper
+            </h3>
+            <button class="copy-bibtex-btn" onclick="copyCitation('bibtex-paper', this)" title="Copy Paper BibTeX">
+              <i class="fas fa-copy"></i>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
+          <pre id="bibtex-paper"><code>@misc{durai2026mantleframeworkadaptiveinsitu,
+      title={MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle}, 
+      author={Pranav Durai and Gary Doran},
+      year={2026},
+      eprint={2608.28724},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2608.28724}, 
+}</code></pre>
+        </div>
+
+        <!-- HiRISE Dataset Citation -->
+        <div class="citation-item">
+          <div class="bibtex-header">
+            <h3 class="citation-title">
+              <i class="fas fa-database"></i> HiRISE Landform Classification Dataset
+            </h3>
+            <button class="copy-bibtex-btn" onclick="copyCitation('bibtex-hirise', this)"
+              title="Copy HiRISE Dataset BibTeX">
+              <i class="fas fa-copy"></i>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
+          <pre id="bibtex-hirise"><code>@dataset{durai_2026_21300384,
+  author       = {Durai, Pranav and
+                  Doran, Gary},
+  title        = {HiRISE Landform Classification Dataset},
+  month        = jul,
+  year         = 2026,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.21300384},
+  url          = {https://doi.org/10.5281/zenodo.21300384},
+}</code></pre>
+        </div>
+
+        <!-- MSL Dataset Citation -->
+        <div class="citation-item">
+          <div class="bibtex-header">
+            <h3 class="citation-title">
+              <i class="fas fa-database"></i> MSL Boulder Segmentation Dataset
+            </h3>
+            <button class="copy-bibtex-btn" onclick="copyCitation('bibtex-msl', this)" title="Copy MSL Dataset BibTeX">
+              <i class="fas fa-copy"></i>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
+          <pre id="bibtex-msl"><code>@dataset{durai_2026_21313774,
+  author       = {Durai, Pranav and
+                  Doran, Gary},
+  title        = {MSL Boulder Segmentation Dataset},
+  month        = jul,
+  year         = 2026,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.21313774},
+  url          = {https://doi.org/10.5281/zenodo.21313774},
+}</code></pre>
+        </div>
+
+      </div>
+    </section>
+    <!--End Citation -->
+
+
+    <footer class="footer">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <div class="content">
+
+              <p class="has-text-centered">
+                This website template was adopted from the <a href="https://nerfies.github.io"
+                  target="_blank">Nerfies</a> project page.
+              </p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Statcounter tracking code -->
+
+    <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </main>
+
+</body>
+
+</html>
