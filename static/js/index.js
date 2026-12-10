@@ -1,5 +1,40 @@
 window.HELP_IMPROVE_VIDEOJS = false;
 
+// Theme toggle: Mars Day (default) <-> Mars Night. Icon-only; state is exposed via aria-label.
+(function () {
+    function isNight() {
+        return document.documentElement.getAttribute('data-theme') === 'mars-dark';
+    }
+
+    function describe(btn) {
+        var text = isNight() ? 'Mars Night. Switch to Mars Day' : 'Mars Day. Switch to Mars Night';
+        btn.setAttribute('aria-label', text);
+        btn.setAttribute('title', text);
+    }
+
+    function apply(btn, night) {
+        if (night) {
+            document.documentElement.setAttribute('data-theme', 'mars-dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+            if (night) localStorage.setItem('theme', 'mars-dark');
+            else localStorage.removeItem('theme');
+        } catch (e) {}
+        describe(btn);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        describe(btn);
+        btn.addEventListener('click', function () {
+            apply(btn, !isNight());
+        });
+    });
+})();
+
 // More Works Dropdown Functionality
 function toggleMoreWorks() {
     const dropdown = document.getElementById('moreWorksDropdown');

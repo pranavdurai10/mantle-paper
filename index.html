@@ -58,8 +58,8 @@
   <meta name="citation_keywords" content="planetary perception; Mars; DINOv2; boulder segmentation; landform classification; modular uplink">
 
   <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="theme-color" content="#b5451b">
+  <meta name="msapplication-TileColor" content="#b5451b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
@@ -82,6 +82,18 @@
   <!-- Critical CSS - Load synchronously -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Mars Day is the default; Mars Night via the toggle or ?theme=mars-dark (?theme=mars-day resets) -->
+  <script>
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get('theme');
+        if (t === 'mars-dark') localStorage.setItem('theme', t);
+        else if (t === 'mars-day') localStorage.removeItem('theme');
+        if (localStorage.getItem('theme') === 'mars-dark') document.documentElement.setAttribute('data-theme', 'mars-dark');
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Non-critical CSS - Load asynchronously -->
   <link rel="preload" href="static/css/bulma-carousel.min.css" as="style"
@@ -306,6 +318,28 @@
 
 <body>
 
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="theme-toggle" type="button" title="Switch between Mars Day and Mars Night" aria-label="Switch between Mars Day and Mars Night">
+    <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <defs>
+        <clipPath id="mars-disc"><circle cx="11" cy="13" r="8.5" /></clipPath>
+        <radialGradient id="mars-grad" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#e2763f" />
+          <stop offset="1" stop-color="#a63a14" />
+        </radialGradient>
+      </defs>
+      <circle cx="11" cy="13" r="8.5" fill="url(#mars-grad)" />
+      <g clip-path="url(#mars-disc)">
+        <ellipse cx="11" cy="5" rx="4.5" ry="1.8" fill="#fff4ea" opacity="0.9" />
+        <path d="M2 12.5c3 1.2 5 -.8 8 .2s6 1.4 10 -.4v2.4c-4 1.8-7 1.4-10 .4s-5 1-8 -.2z" fill="#7d2a0c" opacity="0.45" />
+        <circle cx="14.5" cy="16.5" r="1.4" fill="#7d2a0c" opacity="0.5" />
+        <circle cx="7.5" cy="17.5" r="0.9" fill="#7d2a0c" opacity="0.5" />
+      </g>
+      <circle class="theme-toggle-sun" cx="20.2" cy="4.2" r="2" fill="#f5b83d" />
+      <circle class="theme-toggle-moon" cx="20.2" cy="4.2" r="1.7" fill="#c9b8aa" />
+    </svg>
+  </button>
 
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
