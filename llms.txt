@@ -1,0 +1,22 @@
+# MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle
+
+> Project page for MANTLE, a multi-task adaptive network for Martian terrain and landform extraction. A shared, frozen DINOv2 ViT-S/14 backbone feeds lightweight task-specific heads (landform classification and boulder segmentation). The Modular Uplink Principle proposes that new heads be trained on Earth and uplinked to a rover without retraining or replacing the onboard backbone.
+
+Authors: Pranav Durai (Stanford University School of Medicine), Gary Doran (NASA Jet Propulsion Laboratory, Caltech).
+Status: accepted for presentation at the 2027 IEEE Aerospace Conference, Big Sky, Montana, USA, March 6-13, 2027.
+
+## Key results
+- Classification head: 92.56% test accuracy across seven Martian terrain classes (HiRISE orbital imagery).
+- Segmentation head: 0.735 cross-sol test IoU on a temporally held-out set from previously unseen rover traverses (MSL surface imagery, Sol >= 2365).
+- Heads are under 3 MB each (classification ~0.4 MB, segmentation ~2.9 MB) versus a ~85 MB backbone.
+
+## Links
+- [Project page](https://pranavdurai10.github.io/mantle-paper/): abstract, figures, results and citations.
+- [Paper (arXiv:2608.28724)](https://arxiv.org/abs/2608.28724)
+- [PDF](https://arxiv.org/pdf/2608.28724)
+- [Code (GitHub)](https://github.com/pranavdurai10/mantle)
+- [HiRISE Landform Classification Dataset (Zenodo)](https://zenodo.org/records/21300384): 2,786 tiles, seven classes. DOI 10.5281/zenodo.21300384
+- [MSL Boulder Segmentation Dataset (Zenodo)](https://zenodo.org/records/21313774): 6,232 image-mask pairs from 840 sols. DOI 10.5281/zenodo.21313774
+
+## Citation
+Durai, P. and Doran, G. (2026). MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle. arXiv:2608.28724.

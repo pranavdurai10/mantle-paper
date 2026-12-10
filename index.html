@@ -9,7 +9,7 @@
   <meta name="title"
     content="MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle - Pranav Durai, Gary Doran">
   <meta name="description"
-    content="MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
+    content="MANTLE presents a multi-task adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
   <meta name="keywords"
     content="MANTLE, planetary perception, adaptive in-situ perception, NASA JPL, DINOv2, planetary robotics, Mars rover, boulder segmentation, landform classification, HiRISE, MSL, deep learning, computer vision, modular uplink, autonomous exploration">
   <meta name="author" content="Pranav Durai, Gary Doran">
@@ -23,7 +23,7 @@
   <meta property="og:title"
     content="MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle">
   <meta property="og:description"
-    content="MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
+    content="MANTLE presents a multi-task adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
   <meta property="og:url" content="https://pranavdurai10.github.io/mantle-paper/">
   <meta property="og:image" content="https://pranavdurai10.github.io/mantle-paper/static/images/web-app-manifest-512x512.png">
   <meta property="og:image:width" content="512">
@@ -40,7 +40,7 @@
   <meta name="twitter:title"
     content="MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle">
   <meta name="twitter:description"
-    content="MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
+    content="MANTLE presents a multi-task adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle for Mars robotics.">
   <meta name="twitter:image" content="https://pranavdurai10.github.io/mantle-paper/static/images/web-app-manifest-512x512.png">
   <meta name="twitter:image:alt" content="MANTLE: Adaptive In-Situ Planetary Perception">
 
@@ -52,6 +52,10 @@
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_arxiv_id" content="2608.28724">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.28724">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2608.28724">
+  <meta name="citation_online_date" content="2026/08/01">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="planetary perception; Mars; DINOv2; boulder segmentation; landform classification; modular uplink">
 
   <!-- Additional SEO -->
   <meta name="theme-color" content="#2563eb">
@@ -111,34 +115,191 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle",
-    "description": "Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain. MANTLE presents a multitask adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle.",
-    "abstract": "Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain to ensure safe navigation, enable targeted science, and improve operational efficiency, as demonstrated across past Mars missions from Viking through Perseverance. Among the key perception capabilities, landform classification provides contextual information for landing site selection and scientific analysis, while boulder segmentation supports hazard assessment and path planning. This paper presents MANTLE, a multitask adaptive network for terrain and landform extraction. The model uses a shared DINOv2 backbone for high-level feature extraction with task-specific heads: a classification head for large-scale landform classification, and a segmentation head for pixel-wise boulder localization, each trained on curated datasets built respectively from HiRISE orbital imagery and MSL surface-level imagery. The classification head achieved a test accuracy of 92.56% across seven Martian terrain classes, while the segmentation head achieved a validation IoU of 0.753 and showed strong cross-sol generalization on a held-out test set from previously unseen rover traverses. A key advantage of MANTLE is its modular, extensible design, formalized here as the Modular Uplink Principle: only a shared, frozen backbone needs to remain onboard, while subsequent perception capabilities are trained on Earth as lightweight task-specific heads and uplinked without retraining the full model. This work demonstrates two such high-impact capabilities, terrain classification and boulder segmentation, as an initial realization of a framework built to support many more over a mission's lifetime. With this foundation, future explorers need not arrive on Mars fully formed, but can continue to learn, adapt, and grow more capable with every uplink.",
-    "author": [
+    "@graph": [
       {
-        "@type": "Person",
-        "name": "Pranav Durai",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Stanford University School of Medicine"
+        "@type": "ScholarlyArticle",
+        "@id": "https://pranavdurai10.github.io/mantle-paper/#article",
+        "headline": "MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle",
+        "name": "MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle",
+        "description": "Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain. MANTLE presents a multi-task adaptive network for terrain and landform extraction using a shared DINOv2 backbone and the Modular Uplink Principle.",
+        "abstract": "Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain to ensure safe navigation, enable targeted science, and improve operational efficiency, as demonstrated across past Mars missions from Viking through Perseverance. Among the key perception capabilities, landform classification provides contextual information for landing site selection and scientific analysis, while boulder segmentation supports hazard assessment and path planning. This paper presents MANTLE, a multi-task adaptive network for terrain and landform extraction, alongside two curated datasets: the HiRISE Landform Classification Dataset (2,786 image tiles at 1024 × 1024 px at 0.5 m/pixel across seven Martian terrain classes) and the MSL Boulder Segmentation Dataset (6,232 pixel-accurate image-mask pairs of 840 Martian sols). The model uses a shared DINOv2 ViT-S/14 backbone (2.2 × 10^7 parameters, ~85 MB FP32) for high-level feature extraction with lightweight task-specific heads: a classification head (100,359 parameters, ~0.4 MB) and a segmentation head (759,013 parameters, ~2.9 MB). The classification head achieved a test accuracy of 92.56% across seven Martian terrain classes, while the segmentation head achieved a cross-sol test IoU of 0.735 on a temporally held-out set from previously unseen rover traverses (Sol ≥ 2365). A key advantage of MANTLE is its modular, extensible design, proposed here as the Modular Uplink Principle: only the shared frozen backbone needs to remain onboard, while subsequent perception capabilities are trained on Earth as lightweight task-specific heads, each under 3 MB (at most ~3% of the full model) and suitable for uplink via the Deep Space Network, so that orbiters and surface rovers could acquire new perception capabilities throughout their operational lifetime without retraining or replacing the onboard backbone. With this foundation, future explorers need not arrive on Mars fully formed, but could continue to learn, adapt, and grow more capable with every uplink.",
+        "author": [
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#pranav-durai"
+          },
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#gary-doran"
+          }
+        ],
+        "datePublished": "2026-08-01",
+        "dateModified": "2026-12-10",
+        "inLanguage": "en",
+        "url": "https://pranavdurai10.github.io/mantle-paper/",
+        "mainEntityOfPage": {
+          "@id": "https://pranavdurai10.github.io/mantle-paper/#webpage"
+        },
+        "identifier": "arXiv:2608.28724",
+        "sameAs": [
+          "https://arxiv.org/abs/2608.28724"
+        ],
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://arxiv.org/pdf/2608.28724",
+          "encodingFormat": "application/pdf"
+        },
+        "image": "https://pranavdurai10.github.io/mantle-paper/static/images/MANTLE_Architecture.png",
+        "keywords": [
+          "MANTLE",
+          "planetary perception",
+          "adaptive in-situ perception",
+          "NASA JPL",
+          "planetary robotics",
+          "DINOv2",
+          "Mars rover",
+          "Modular Uplink Principle",
+          "HiRISE",
+          "MSL",
+          "boulder segmentation",
+          "landform classification",
+          "Deep Space Network"
+        ],
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isBasedOn": [
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#hirise-landform-dataset"
+          },
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#msl-boulder-dataset"
+          },
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#code"
+          }
+        ],
+        "about": [
+          "Planetary perception",
+          "Mars rover autonomy",
+          "Terrain classification",
+          "Boulder segmentation"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://pranavdurai10.github.io/mantle-paper/#webpage",
+        "url": "https://pranavdurai10.github.io/mantle-paper/",
+        "name": "MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://pranavdurai10.github.io/mantle-paper/#website",
+          "url": "https://pranavdurai10.github.io/mantle-paper/",
+          "name": "MANTLE Planetary Perception"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://pranavdurai10.github.io/mantle-paper/static/images/MANTLE_Architecture.png"
+        },
+        "dateModified": "2026-12-10",
+        "about": {
+          "@id": "https://pranavdurai10.github.io/mantle-paper/#article"
         }
       },
       {
         "@type": "Person",
+        "@id": "https://pranavdurai10.github.io/mantle-paper/#pranav-durai",
+        "name": "Pranav Durai",
+        "url": "https://pranavdurai10.github.io",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Stanford Center for Innovation in In Vivo Imaging, Stanford University School of Medicine"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://pranavdurai10.github.io/mantle-paper/#gary-doran",
         "name": "Gary Doran",
         "url": "https://scholar.google.com/citations?user=oed4XAEAAAAJ&hl=en",
+        "sameAs": [
+          "https://scholar.google.com/citations?user=oed4XAEAAAAJ&hl=en"
+        ],
         "affiliation": {
           "@type": "Organization",
           "name": "Jet Propulsion Laboratory, California Institute of Technology"
         }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://pranavdurai10.github.io/mantle-paper/#hirise-landform-dataset",
+        "name": "HiRISE Landform Classification Dataset",
+        "description": "2,786 image tiles at 1024 × 1024 px at 0.5 m/pixel from HiRISE orbital imagery across seven Martian terrain classes, curated for training and evaluating the MANTLE landform classification head.",
+        "url": "https://zenodo.org/records/21300384",
+        "identifier": "https://doi.org/10.5281/zenodo.21300384",
+        "sameAs": "https://doi.org/10.5281/zenodo.21300384",
+        "creator": [
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#pranav-durai"
+          },
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#gary-doran"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Zenodo"
+        },
+        "datePublished": "2026-07",
+        "keywords": [
+          "Mars",
+          "planetary science",
+          "computer vision",
+          "MANTLE"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://pranavdurai10.github.io/mantle-paper/#msl-boulder-dataset",
+        "name": "MSL Boulder Segmentation Dataset",
+        "description": "6,232 pixel-accurate image-mask pairs from 840 Martian sols of Mars Science Laboratory (MSL) surface imagery, curated for training and evaluating the MANTLE boulder segmentation head.",
+        "url": "https://zenodo.org/records/21313774",
+        "identifier": "https://doi.org/10.5281/zenodo.21313774",
+        "sameAs": "https://doi.org/10.5281/zenodo.21313774",
+        "creator": [
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#pranav-durai"
+          },
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#gary-doran"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Zenodo"
+        },
+        "datePublished": "2026-07",
+        "keywords": [
+          "Mars",
+          "planetary science",
+          "computer vision",
+          "MANTLE"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://pranavdurai10.github.io/mantle-paper/#code",
+        "name": "MANTLE",
+        "description": "Source code for MANTLE, a multi-task adaptive network for planetary terrain and landform extraction.",
+        "codeRepository": "https://github.com/pranavdurai10/mantle",
+        "url": "https://github.com/pranavdurai10/mantle",
+        "author": [
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#pranav-durai"
+          },
+          {
+            "@id": "https://pranavdurai10.github.io/mantle-paper/#gary-doran"
+          }
+        ]
       }
-    ],
-    "datePublished": "2026-08-01",
-    "url": "https://pranavdurai10.github.io/mantle-paper/",
-    "keywords": ["MANTLE", "planetary perception", "adaptive in-situ perception", "NASA JPL", "planetary robotics", "DINOv2", "Mars rover", "Modular Uplink Principle"],
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/"
+    ]
   }
   </script>
 </head>
@@ -189,17 +350,6 @@
                     </a>
                   </span>
 
-                  <!-- Supplementary Link -->
-                  <span class="link-block">
-                    <a href="https://drive.google.com/file/d/199gsKqRXXNhZtpFnWxm_KZuOFEeya45u/view?usp=sharing" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
-
                   <!-- Code Link -->
                   <span class="link-block">
                     <a href="https://github.com/pranavdurai10/mantle" target="_blank"
@@ -234,6 +384,22 @@
                   </span>
                 </div>
               </div>
+
+              <!-- News -->
+              <div class="news-section">
+                <h3 class="news-title"><i class="fas fa-bullhorn"></i> News</h3>
+                <ul class="news-list">
+                  <li><span class="news-date">Nov 2026</span> Accepted for presentation at the 2027 IEEE Aerospace
+                    Conference, Big Sky, Montana, USA, March 6&ndash;13, 2027.</li>
+                  <li><span class="news-date">Aug 2026</span> Paper released on <a
+                      href="https://arxiv.org/abs/2608.28724" target="_blank">arXiv</a>.</li>
+                  <li><span class="news-date">Jul 2026</span> HiRISE Landform and MSL Boulder datasets released on
+                    Zenodo.</li>
+                  <li><span class="news-date">Jul 2026</span> Code released on <a
+                      href="https://github.com/pranavdurai10/mantle" target="_blank">GitHub</a>.</li>
+                </ul>
+              </div>
+              <!-- End News -->
             </div>
           </div>
         </div>
@@ -269,31 +435,13 @@
             <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified">
               <p>
-                Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of
-                interpreting complex terrain to ensure safe navigation, enable targeted science, and improve operational
-                efficiency, as demonstrated across past Mars missions from Viking through Perseverance. Among the key
-                perception capabilities, landform classification provides contextual information for landing site
-                selection and scientific analysis, while boulder segmentation supports hazard assessment and path
-                planning.
+                Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain to ensure safe navigation, enable targeted science, and improve operational efficiency, as demonstrated across past Mars missions from Viking through Perseverance. Among the key perception capabilities, landform classification provides contextual information for landing site selection and scientific analysis, while boulder segmentation supports hazard assessment and path planning.
               </p>
               <p>
-                This paper presents <strong>MANTLE</strong>, a multitask adaptive network for terrain and landform
-                extraction. The model uses a shared <strong>DINOv2</strong> backbone for high-level feature extraction
-                with task-specific heads: a classification head for large-scale landform classification, and a
-                segmentation head for pixel-wise boulder localization, each trained on curated datasets built
-                respectively from HiRISE orbital imagery and MSL surface-level imagery. The classification head achieved
-                a test accuracy of <strong>92.56%</strong> across seven Martian terrain classes, while the segmentation
-                head achieved a validation IoU of <strong>0.753</strong> and showed strong cross-sol generalization on a
-                held-out test set from previously unseen rover traverses.
+                This paper presents <strong>MANTLE</strong>, a multi-task adaptive network for terrain and landform extraction, alongside two curated datasets: the HiRISE Landform Classification Dataset (2,786 image tiles at 1024 &times; 1024 px at 0.5 m/pixel across seven Martian terrain classes) and the MSL Boulder Segmentation Dataset (6,232 pixel-accurate image-mask pairs of 840 Martian sols). The model uses a shared <strong>DINOv2</strong> ViT-S/14 backbone (2.2 &times; 10<sup>7</sup> parameters, ~85 MB FP32) for high-level feature extraction with lightweight task-specific heads: a classification head (100,359 parameters, ~0.4 MB) and a segmentation head (759,013 parameters, ~2.9 MB). The classification head achieved a test accuracy of <strong>92.56%</strong> across seven Martian terrain classes, while the segmentation head achieved a cross-sol test IoU of <strong>0.735</strong> on a temporally held-out set from previously unseen rover traverses (Sol &ge; 2365).
               </p>
               <p>
-                A key advantage of MANTLE is its modular, extensible design, formalized here as the <strong>Modular
-                  Uplink Principle</strong>: only a shared, frozen backbone needs to remain onboard, while subsequent
-                perception capabilities are trained on Earth as lightweight task-specific heads and uplinked without
-                retraining the full model. This work demonstrates two such high-impact capabilities, terrain
-                classification and boulder segmentation, as an initial realization of a framework built to support many
-                more over a mission's lifetime. With this foundation, future explorers need not arrive on Mars fully
-                formed, but can continue to learn, adapt, and grow more capable with every uplink.
+                A key advantage of MANTLE is its modular, extensible design, proposed here as the <strong>Modular Uplink Principle</strong>: only the shared frozen backbone needs to remain onboard, while subsequent perception capabilities are trained on Earth as lightweight task-specific heads, each under 3 MB (at most ~3% of the full model) and suitable for uplink via the Deep Space Network, so that orbiters and surface rovers could acquire new perception capabilities throughout their operational lifetime without retraining or replacing the onboard backbone. With this foundation, future explorers need not arrive on Mars fully formed, but could continue to learn, adapt, and grow more capable with every uplink.
               </p>
             </div>
           </div>
@@ -356,7 +504,7 @@
           <p class="subtitle has-text-centered"
             style="margin-top: 0.5rem; max-width: 800px; margin-left: auto; margin-right: auto; font-size: 1rem; color: var(--text-secondary);">
             Evaluation of the MANTLE boulder segmentation head on unseen MSL Martian surface test imagery (achieving
-            0.753 validation IoU and strong cross-sol generalization).
+            0.735 cross-sol test IoU on a temporally held-out set from previously unseen rover traverses).
           </p>
 
           <div class="boulder-grid">
@@ -395,13 +543,14 @@
             style="max-width: 80%; width: 80%; display: block; margin: 0 auto; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg);">
           <h2 class="subtitle has-text-justified"
             style="margin-top: 1.25rem; font-size: 1rem; color: var(--text-secondary); line-height: 1.6;">
-            <strong>The Modular Uplink Principle.</strong> New perception capabilities are added to a deployed rover in
+            <strong>The Modular Uplink Principle.</strong> New perception capabilities would be added to a deployed rover in
             three steps: <strong>(1)</strong> a task-specific head is trained and validated on Earth against a copy of
-            the frozen, flight-qualified backbone, yielding a lightweight (KB&ndash;MB scale) module;
-            <strong>(2)</strong> the trained head is uplinked via the Deep Space Network (DSN) and relayed to the
-            surface by a Mars relay orbiter; and <strong>(3)</strong> the head executes onboard as a plug-in to the
-            existing frozen backbone alongside previously deployed heads, enabling a new capability without retraining
-            or modifying the backbone or onboard flight software.
+            the frozen onboard backbone, which under this principle is flight-qualified once prior to deployment,
+            yielding a lightweight (KB&ndash;MB scale) module; <strong>(2)</strong> the trained head is uplinked via
+            the Deep Space Network (DSN) and relayed to the surface by a Mars relay orbiter; and
+            <strong>(3)</strong> the head would execute onboard as a plug-in to the existing frozen backbone alongside
+            previously deployed heads, providing a new capability without retraining or modifying the backbone or
+            onboard flight software.
           </h2>
         </div>
       </div>
